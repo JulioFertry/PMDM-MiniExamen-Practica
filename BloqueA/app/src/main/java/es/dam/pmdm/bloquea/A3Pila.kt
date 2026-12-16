@@ -83,16 +83,22 @@ fun TiendaPila() {
  * ────────────────────────────────────────────────────────────────────
  *  ✍  TUS RESPUESTAS
  * ────────────────────────────────────────────────────────────────────
- *  a) Pantalla:
- *     Pila:
- *     Por qué {id}:
+ *  a) Pantalla: Se ve CARRITO
+ *     Pila: portada > producto/{id} > producto/{id} > producto/{id} > carrito
+ *     Por qué {id}: Porque la pila muestra la ruta con la que está declarada la pantalla en el
+ *      NavHost, que es "producto/{id}", y es la misma para todos los productos. El número no se
+ *      pierde, va aparte en los arguments de cada pantalla, por eso en la pantalla sí se vería
+ *      PRODUCTO 3. Sale 3 veces porque cada navigate añade una pantalla nueva a la pila aunque
+ *      sea la misma ruta.
  *
- *  b) 1.er Atrás:
- *     2.º Atrás:
+ *  b) 1.er Atrás: Se ve PRODUCTO 3, porque se quita el carrito de la pila
+ *     2.º Atrás: Se ve PRODUCTO 2, porque se quita el producto 3
  *
- *  c) Pila:
- *     Atrás:
- *     popUpTo:
+ *  c) Pila: portada > gracias
+ *     Atrás: Vuelve a PORTADA, porque es lo único que queda debajo de gracias
+ *     popUpTo: Quita de la pila lo que hay encima de portada (los 2 productos y el carrito)
+ *      y después añade gracias. Portada no se quita porque no tiene inclusive = true. Así cuando
+ *      el usuario ya ha pagado no puede volver al carrito dándole a Atrás.
  *
  * ────────────────────────────────────────────────────────────────────
  */

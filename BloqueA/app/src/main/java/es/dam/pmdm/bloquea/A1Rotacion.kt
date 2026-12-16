@@ -88,14 +88,42 @@ fun ListaCompra() {
  *  ✍  TUS RESPUESTAS
  * ────────────────────────────────────────────────────────────────────
  *  a)
+ *      onCreate · savedInstanceState = null
+ *      onStart
+ *      onResume
  *
  *  b)
+ *      Productos: 2 · añadidos en esta sesión: 1
+ *      Leche
+ *      Pan
  *
  *  c) Logcat:
- *     Se ve:
- *     Por qué:
+ *      onPause
+ *      onStop
+ *      onDestroy
+ *      onCreate · SavedInstance = con datos
+ *      onStart
+ *      onResume
  *
- *  d)
+ *     Se ve:
+ *      Huevos en el campo de introducir texto
+ *      El botón Añadir
+ *      Productos: 1 · añadidos en esta sesión: 0
+ *      Leche
+ *
+ *     Por qué:
+ *      Al girar se repinta la vista, el texto sobrevive porque usa rememberSaveable, Pan y el
+ *      contador se pierden porque usan remember en vez de rememberSaveable.
+ *
+ *  d) El texto del campo se guarda en el Bundle, porque la variable texto tiene un
+ *      rememberSaveable. Al girar el móvil la Activity se destruye, pero antes de perderse Android
+ *      guarda el Bundle, y cuando se vuelve a crear se lo pasa al onCreate en savedInstanceState,
+ *      por eso en el Logcat aparece "con datos" y "Huevos" sigue escrito en el campo.
+ *      No guardaría ahí una lista de 5.000 productos, porque el Bundle está pensado para guardar
+ *      cosas pequeñas, como el texto de un campo, y tiene un límite de tamaño. Si se pasa de ese
+ *      límite la app se cerraría con un error (TransactionTooLargeException). Para una lista tan
+ *      grande usaría un ViewModel, que no se pierde al girar el móvil, o una base de datos si
+ *      quiero que los productos sigan ahí al cerrar la app.
  *
  * ────────────────────────────────────────────────────────────────────
  */

@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
  *     usara Intent.ACTION_CALL?
  *
  *  c) ¿Qué pasaría al pulsar el botón 4 si quitas el try/catch?
- *     ¿Qué habría que añadir, y dónde, para que el botón 4 abra
+ *     ¿Qué habría que añadir, y dónde, para que el botón 4 abras
  *     A2PedidoActivity?
  * ════════════════════════════════════════════════════════════════════
  */
@@ -105,17 +105,20 @@ class A2PedidoActivity : ComponentActivity() {
 }
 
 /*
- * ────────────────────────────────────────────────────────────────────
+ * —─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─
  *  ✍  TUS RESPUESTAS
- * ────────────────────────────────────────────────────────────────────
- *  a) Botón 1:
- *     Botón 2:
- *     Botón 3:
- *     Botón 4:
+ * —─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─
+ *  a) Botón 1: Explícito - Se abre otra pantalla y se ve "Has pedido: Paella"
+ *     Botón 2: Explícito - Se abre otra pantalla y se ve "Has pedido: Nada"
+ *     Botón 3: Implícito - Se abre el teléfono con el número 956111222
+ *     Botón 4: Implícito - No se abre nada, aparece Nadie sabe abrir restaurante://carta/postres
  *
- *  b)
+ *  b) Porque solamente abre el teléfono y coloca el número, pero no llama.
  *
- *  c)
+ *  c) Si se quita el try catch se seguiría lanzando la excepción ActivityNotFoundException, por lo
+ *      que la app se cerraría.
+ *      Para que abra el cuarto botón habría que poner un intent-filter en el Android Manifest.
+ *      He añadido el código
  *
- * ────────────────────────────────────────────────────────────────────
+ * —─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─—─
  */

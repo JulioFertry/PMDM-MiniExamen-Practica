@@ -19,8 +19,18 @@
         <!-- A.1 · Para ver su ciclo de vida en el Logcat -->
         <activity android:name=".A1RotacionActivity" />
 
-        <!-- A.2 · La pantalla del pedido: SIN intent-filter -->
-        <activity android:name=".A2PedidoActivity" />
+        <!-- A.2 · La pantalla del pedido: con intent-filter para que la abra el botón 4 -->
+        <activity
+            android:name=".A2PedidoActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data
+                    android:host="carta"
+                    android:scheme="restaurante" />
+            </intent-filter>
+        </activity>
 
     </application>
 
