@@ -57,7 +57,7 @@ fun AppFestival() {
             Column(Modifier.padding(16.dp)) {
                 Text("CARTEL", style = MaterialTheme.typography.headlineSmall)
                 for (c in cartel) {
-                    Button(onClick = { nav.navigate("concierto/{id}") }) { Text(c.artista) }
+                    Button(onClick = { nav.navigate("concierto/${c.id}") }) { Text(c.artista) }
                 }
                 Button(onClick = { nav.navigate("concierto/99") }) { Text("Concierto sorpresa") }
             }
@@ -66,12 +66,12 @@ fun AppFestival() {
             route = "concierto/{id}",
             arguments = listOf(navArgument("id") { type = NavType.IntType }),
         ) { entrada ->
-            val id = entrada.arguments?.getInt("idConcierto") ?: 0
-            val concierto = cartel.first { it.id == id }
+            val id = entrada.arguments?.getInt("id") ?: 0
+            val concierto = cartel.firstOrNull { it.id == id }
             Column(Modifier.padding(16.dp)) {
-                Text(concierto.artista, style = MaterialTheme.typography.headlineSmall)
-                Text("Escenario: ${concierto.escenario}")
-                Button(onClick = { nav.popBackStack("cartel", inclusive = true) }) { Text("Volver al cartel") }
+                Text(concierto?.artista ?: "No existe ningún concierto con id $id", style = MaterialTheme.typography.headlineSmall)
+                if (concierto != null) Text("Escenario: ${concierto.escenario}")
+                Button(onClick = { nav.popBackStack("cartel", inclusive = false) }) { Text("Volver al cartel") }
             }
         }
     }
@@ -81,11 +81,32 @@ fun AppFestival() {
  * ────────────────────────────────────────────────────────────────────
  *  ✍  TUS RESPUESTAS
  * ────────────────────────────────────────────────────────────────────
- *  Nº | Línea | Qué falla                     | Línea corregida
- *  ───┼───────┼───────────────────────────────┼─────────────────────────
- *  1  |       |                               |
- *  2  |       |                               |
- *  3  |       |                               |
- *  4  |       |                               |
+ *  1. Línea 60
+ *     Qué falla: Navega a "concierto/{id}" tal cual, con las llaves, en vez de poner el id del
+ *      concierto. Como {id} no es un Int, no encuentra ninguna pantalla con esa ruta y la app se
+ *      cierra al pulsar cualquier concierto.
+ *     Línea corregida:
+ *      Button(onClick = { nav.navigate("concierto/${c.id}") }) { Text(c.artista) }
+ *
+ *  2. Línea 69
+ *     Qué falla: Busca el argumento como "idConcierto", pero en la ruta y en el navArgument se
+ *      llama "id". Al no encontrarlo siempre da 0, y no hay ningún concierto con id 0.
+ *     Línea corregida:
+ *      val id = entrada.arguments?.getInt("id") ?: 0
+ *
+ *  3. Línea 70
+ *     Qué falla: first lanza una excepción (NoSuchElementException) si no encuentra ningún
+ *      concierto, por lo que con el 99 la app se cierra. Con firstOrNull devuelve null y la app
+ *      no se cierra.
+ *     Línea corregida:
+ *      val concierto = cartel.firstOrNull { it.id == id }
+ *     Como ahora concierto puede ser null, también hay que cambiar las líneas 72 y 73 para que
+ *      muestre "No existe ningún concierto con id N" cuando no lo encuentra.
+ *
+ *  4. Línea 74
+ *     Qué falla: Con inclusive = true también se quita el cartel de la pila, se queda vacía y la
+ *      pantalla se ve en blanco.
+ *     Línea corregida:
+ *      Button(onClick = { nav.popBackStack("cartel", inclusive = false) }) { Text("Volver al cartel") }
  * ────────────────────────────────────────────────────────────────────
  */
