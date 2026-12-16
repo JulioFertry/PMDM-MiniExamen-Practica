@@ -1,5 +1,14 @@
 package es.dam.pmdm.bloquede
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
 /*
  * ════════════════════════════════════════════════════════════════════
  *  BLOQUE D · COMPONENTES PROPIOS
@@ -32,5 +41,19 @@ package es.dam.pmdm.bloquede
  * ════════════════════════════════════════════════════════════════════
  */
 
-// ✍ Escribe aquí el componente FichaConcierto:
+@Composable
+fun FichaConcierto(id: Int, onVolver: () -> Unit, modifier: Modifier = Modifier) {
+    val concierto = CONCIERTOS.firstOrNull { it.id == id }
 
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (concierto == null) {
+            Text("No existe ningún concierto con id $id")
+        } else {
+            Text(concierto.artista, style = MaterialTheme.typography.headlineSmall)
+            Text("Escenario: ${concierto.escenario} · Hora: ${concierto.hora}")
+            Text(concierto.web ?: "Sin web oficial")
+            AccionesConcierto(concierto)
+        }
+        Button(onClick = onVolver) { Text("Volver") }
+    }
+}

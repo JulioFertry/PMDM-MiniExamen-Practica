@@ -1,5 +1,18 @@
 package es.dam.pmdm.bloquede
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+
 /*
  * ════════════════════════════════════════════════════════════════════
  *  BLOQUE D · COMPONENTES PROPIOS                       (3,2 puntos)
@@ -40,5 +53,31 @@ package es.dam.pmdm.bloquede
  * ════════════════════════════════════════════════════════════════════
  */
 
-// ✍ a) y b) Escribe aquí el componente AccionesConcierto:
+@Composable
+fun AccionesConcierto(concierto: Concierto, modifier: Modifier = Modifier) {
+    val contexto = LocalContext.current
 
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (concierto.web != null) {
+            Button(onClick = {
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(concierto.web))
+                try {
+                    contexto.startActivity(intent)
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(contexto, "Ninguna app puede abrirlo", Toast.LENGTH_SHORT).show()
+                }
+            }) { Text("🌐 Web") }
+        }
+        Button(onClick = {
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, "Voy a ver a ${concierto.artista} a las ${concierto.hora}")
+            }
+            try {
+                contexto.startActivity(Intent.createChooser(intent, "Compartir con…"))
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(contexto, "Ninguna app puede abrirlo", Toast.LENGTH_SHORT).show()
+            }
+        }) { Text("📤 Compartir") }
+    }
+}

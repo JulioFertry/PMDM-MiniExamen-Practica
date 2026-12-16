@@ -1,11 +1,26 @@
 package es.dam.pmdm.bloquede
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import androidx.navigation.navDeepLink
 
 /*
  * ════════════════════════════════════════════════════════════════════
@@ -47,8 +62,44 @@ import androidx.compose.ui.unit.dp
  * ════════════════════════════════════════════════════════════════════
  */
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppFestival() {
-    // ✍ Escribe aquí tu app (borra esta línea de ejemplo)
-    Text("Escribe aquí la app del festival", Modifier.safeDrawingPadding().padding(16.dp))
+    val nav = rememberNavController()
+
+    Scaffold(topBar = { TopAppBar(title = { Text("Festival DAM") }) }) { padding ->
+        NavHost(
+            navController = nav,
+            startDestination = "cartel",
+            modifier = Modifier.padding(padding),
+        ) {
+            composable("cartel") {
+                LazyColumn(Modifier.fillMaxSize()) {
+                    items(CONCIERTOS, key = { it.id }) { concierto ->
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .clickable { nav.navigate("concierto/${concierto.id}") }
+                                .padding(16.dp)
+                        ) {
+                            Text("${concierto.hora} · ${concierto.artista}", style = MaterialTheme.typography.titleMedium)
+                            Text(concierto.escenario)
+                        }
+                    }
+                }
+            }
+            composable(
+                route = "concierto/{id}",
+                arguments = listOf(navArgument("id") { type = NavType.IntType }),
+                deepLinks = listOf(navDeepLink { uriPattern = "festival://concierto/{id}" }),
+            ) { entrada ->
+                val id = entrada.arguments?.getInt("id") ?: 0
+                FichaConcierto(
+                    id = id,
+                    onVolver = { nav.popBackStack() },
+                    modifier = Modifier.padding(16.dp),
+                )
+            }
+        }
+    }
 }
